@@ -1,13 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Page not found">
-  <section class="page-hero" style="min-height: 60vh;">
+<Base title="Page not found" overlayHeader>
+  <section class="nf">
     <div class="container">
       <span class="eyebrow">404</span>
-      <h1>This page is still under construction</h1>
-      <p class="lead">The page you were looking for doesn't exist.</p>
-      <a href="/" class="btn btn--primary" style="margin-top:1.5rem">Back to home</a>
+      <h1>This page is still <em>under construction.</em></h1>
+      <a href="/" class="btn btn--primary">Back to home <span class="arrow">→</span></a>
     </div>
   </section>
 </Base>
+<style>
+  .nf { min-height: 80vh; display: flex; align-items: center; background: var(--navy-deep); color: var(--cream); padding-top: 80px; }
+  .nf .eyebrow { color: var(--orange); }
+  .nf h1 { max-width: 14ch; margin-bottom: 2rem; }
+</style>

@@ -1,95 +1,136 @@
 ---
-// Simple line drawings used until real project photos are added.
-interface Props { kind: string; dark?: boolean }
-const { kind, dark = false } = Astro.props;
+// Brand-coloured drawings shown wherever a real photo hasn't been added yet.
+interface Props { kind: string; variant?: 'navy' | 'sand' }
+const { kind, variant = 'navy' } = Astro.props;
 const k = kind.toLowerCase();
-const type = k.includes('apartment') ? 'apartment' : k.includes('commercial') ? 'commercial' : k.includes('house') ? 'house' : 'interior';
+const type = k.includes('hero') ? 'hero'
+  : k.includes('apartment') ? 'apartment'
+  : k.includes('commercial') ? 'commercial'
+  : k.includes('house') ? 'house'
+  : k.includes('interior') ? 'interior'
+  : 'apartment';
+const id = `g${Math.random().toString(36).slice(2, 8)}`;
+const vb = type === 'hero' ? '0 0 800 600' : '0 0 400 300';
 ---
 
-<div class:list={['illu', { dark }]}>
-  <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-    <line x1="20" y1="240" x2="380" y2="240" class="ground" />
+<div class:list={['illu', variant]}>
+  <svg viewBox={vb} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id={`${id}o`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffa060" />
+        <stop offset="1" stop-color="#e9762f" />
+      </linearGradient>
+    </defs>
+
+    {type === 'hero' && (
+      <g>
+        <g class="ln">
+          <rect x="70" y="250" width="110" height="350" />
+          {[0,1,2,3,4,5,6,7,8].map((r) => <line x1="70" y1={285 + r * 34} x2="180" y2={285 + r * 34} class="thin" />)}
+          <rect x="600" y="190" width="120" height="410" />
+          {[0,1,2].map((c) => <line x1={630 + c * 30} y1="190" x2={630 + c * 30} y2="600" class="thin" />)}
+          <rect x="190" y="360" width="80" height="240" />
+          <path d="M520 600 V300 L560 270 V600" />
+          <line x1="740" y1="80" x2="740" y2="600" class="thin" />
+          <line x1="640" y1="88" x2="780" y2="88" class="thin" />
+          <line x1="660" y1="88" x2="660" y2="140" class="thin" />
+        </g>
+        <path d={`M300 600 V330 L360 270 V600 Z`} fill={`url(#${id}o)`} opacity="0.55" />
+        <path d={`M350 600 V250 L420 175 V600 Z`} fill={`url(#${id}o)`} opacity="0.8" />
+        <path d={`M410 600 V170 L500 80 V600 Z`} fill={`url(#${id}o)`} />
+        <line x1="408" y1="186" x2="408" y2="560" class="cut" />
+        <line x1="356" y1="262" x2="356" y2="560" class="cut" />
+        <path d="M120 600 Q400 520 700 600 Z" class="arc" />
+      </g>
+    )}
+
     {type === 'apartment' && (
-      <g class="stroke">
-        <rect x="120" y="40" width="100" height="200" />
-        <rect x="220" y="90" width="70" height="150" />
-        {[0, 1, 2, 3, 4, 5, 6].map((r) => [0, 1, 2].map((c) => (
-          <rect x={134 + c * 28} y={56 + r * 24} width="16" height="12" class={(r + c) % 3 === 0 ? 'fill' : ''} />
-        )))}
-        {[0, 1, 2, 3, 4].map((r) => [0, 1].map((c) => (
-          <rect x={234 + c * 26} y={106 + r * 24} width="16" height="12" />
-        )))}
-        <rect x="158" y="214" width="24" height="26" class="fill" />
-        <line x1="300" y1="20" x2="300" y2="240" class="thin" />
-        <line x1="300" y1="24" x2="360" y2="24" class="thin" />
-        <line x1="352" y1="24" x2="352" y2="60" class="thin" />
+      <g>
+        <g class="ln">
+          <rect x="230" y="110" width="80" height="190" />
+          {[0,1,2,3,4,5].map((r) => [0,1].map((c) => <rect x={244 + c * 30} y={128 + r * 26} width="18" height="12" class="thin" />))}
+        </g>
+        <path d={`M120 300 V120 L170 80 V300 Z`} fill={`url(#${id}o)`} />
+        <path d={`M170 300 V140 L215 110 V300 Z`} fill={`url(#${id}o)`} opacity="0.7" />
+        {[0,1,2,3,4,5,6].map((r) => <rect x="132" y={130 + r * 22} width="26" height="8" class="win" />)}
+        <path d="M60 300 Q200 262 350 300 Z" class="arc" />
       </g>
     )}
+
     {type === 'commercial' && (
-      <g class="stroke">
-        <rect x="90" y="60" width="220" height="180" />
-        {[0, 1, 2, 3, 4, 5, 6].map((c) => <line x1={90 + (c + 1) * 27.5} y1="60" x2={90 + (c + 1) * 27.5} y2="200" class="thin" />)}
-        {[0, 1, 2, 3].map((r) => <line x1="90" y1={95 + r * 35} x2="310" y2={95 + r * 35} class="thin" />)}
-        <rect x="90" y="200" width="220" height="40" />
-        <rect x="175" y="208" width="50" height="32" class="fill" />
-        <rect x="110" y="40" width="70" height="20" />
-        <line x1="60" y1="240" x2="60" y2="200" class="thin" />
-        <circle cx="60" cy="188" r="14" class="thin" />
+      <g>
+        <path d={`M110 300 V100 H290 V300 Z`} fill={`url(#${id}o)`} />
+        {[0,1,2,3,4,5].map((c) => <line x1={140 + c * 25} y1="100" x2={140 + c * 25} y2="250" class="cut" />)}
+        {[0,1,2,3,4].map((r) => <line x1="110" y1={130 + r * 30} x2="290" y2={130 + r * 30} class="cut" />)}
+        <g class="ln">
+          <rect x="110" y="250" width="180" height="50" />
+          <rect x="180" y="262" width="40" height="38" />
+          <rect x="300" y="170" width="60" height="130" />
+          <line x1="70" y1="300" x2="70" y2="230" class="thin" />
+          <circle cx="70" cy="218" r="16" class="thin" />
+        </g>
       </g>
     )}
+
     {type === 'house' && (
-      <g class="stroke">
-        <path d="M110 140 L200 70 L290 140" />
-        <rect x="125" y="130" width="150" height="110" />
-        <rect x="185" y="185" width="32" height="55" class="fill" />
-        <rect x="140" y="155" width="30" height="28" />
-        <rect x="232" y="155" width="30" height="28" />
-        <rect x="248" y="78" width="16" height="34" />
-        <circle cx="330" cy="200" r="22" class="thin" />
-        <line x1="330" y1="222" x2="330" y2="240" class="thin" />
+      <g>
+        <path d="M110 170 L200 95 L290 170 Z" fill={`url(#${id}o)`} />
+        <g class="ln">
+          <rect x="128" y="170" width="144" height="130" />
+          <rect x="182" y="222" width="36" height="78" />
+          <rect x="144" y="192" width="28" height="28" class="thin" />
+          <rect x="228" y="192" width="28" height="28" class="thin" />
+          <rect x="245" y="105" width="16" height="34" />
+          <circle cx="330" cy="250" r="24" class="thin" />
+          <line x1="330" y1="274" x2="330" y2="300" class="thin" />
+        </g>
+        <path d="M50 300 Q200 278 360 300 Z" class="arc" />
       </g>
     )}
+
     {type === 'interior' && (
-      <g class="stroke">
-        <line x1="40" y1="30" x2="40" y2="240" class="thin" />
-        <rect x="70" y="50" width="90" height="70" />
-        <line x1="115" y1="50" x2="115" y2="120" class="thin" />
-        <path d="M120 240 V205 Q120 190 135 190 H265 Q280 190 280 205 V240" />
-        <rect x="130" y="168" width="140" height="24" class="fill" />
-        <line x1="320" y1="240" x2="320" y2="120" class="thin" />
-        <path d="M296 120 L344 120 L332 92 L308 92 Z" />
-        <rect x="200" y="60" width="130" height="10" />
-        <rect x="210" y="40" width="14" height="20" class="fill" />
-        <rect x="232" y="46" width="22" height="14" />
+      <g>
+        <g class="ln">
+          <line x1="40" y1="40" x2="40" y2="300" class="thin" />
+          <rect x="70" y="60" width="90" height="80" />
+          <line x1="115" y1="60" x2="115" y2="140" class="thin" />
+          <path d="M120 300 V255 Q120 240 135 240 H265 Q280 240 280 255 V300" />
+          <line x1="325" y1="300" x2="325" y2="160" class="thin" />
+          <rect x="200" y="80" width="130" height="10" />
+        </g>
+        <rect x="130" y="212" width="140" height="30" rx="4" fill={`url(#${id}o)`} />
+        <path d="M300 160 L350 160 L338 128 L312 128 Z" fill={`url(#${id}o)`} />
+        <rect x="212" y="56" width="16" height="24" fill={`url(#${id}o)`} />
       </g>
     )}
   </svg>
 </div>
 
 <style>
-  .illu {
-    width: 100%;
-    height: 100%;
-    color: var(--ink-2);
-    background-color: #ece8e1;
-    background-image:
-      linear-gradient(rgba(22,25,29,0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(22,25,29,0.06) 1px, transparent 1px);
-    background-size: 24px 24px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
+  .illu { width: 100%; height: 100%; position: relative; overflow: hidden; }
+  .illu.navy {
+    color: #6f88ad;
+    background:
+      radial-gradient(120% 80% at 70% 10%, rgba(247, 142, 72, 0.14), transparent 60%),
+      linear-gradient(160deg, #1b3a66 0%, #0e2140 70%);
   }
-  .illu.dark {
-    color: #d6d9dd;
-    background-color: #1f242a;
+  .illu.sand { color: #9a8f7c; background: linear-gradient(160deg, #f8efdc, #efe2c8); }
+  .illu::before {
+    content: '';
+    position: absolute;
+    inset: 0;
     background-image:
-      linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+      linear-gradient(currentColor 1px, transparent 1px),
+      linear-gradient(90deg, currentColor 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.12;
   }
-  svg { width: 100%; height: 100%; }
-  .stroke :global(*) { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linejoin: round; }
-  .stroke :global(.thin) { stroke-width: 1.5; opacity: 0.7; }
-  .stroke :global(.fill) { fill: var(--accent); stroke: var(--accent); }
-  .ground { stroke: currentColor; stroke-width: 2.5; }
+  svg { position: relative; width: 100%; height: 100%; }
+  .ln :global(*) { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+  .ln :global(.thin) { stroke-width: 1.2; opacity: 0.75; }
+  .cut { stroke: #0e2140; stroke-width: 2; opacity: 0.55; }
+  .win { fill: #0e2140; opacity: 0.35; }
+  .arc { fill: #0e2140; opacity: 0.85; }
+  .sand .arc { fill: #e3d3b4; opacity: 1; }
+  .sand .cut, .sand .win { stroke: #fff9ec; fill: #fff9ec; opacity: 0.6; }
 </style>

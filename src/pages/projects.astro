@@ -1,62 +1,70 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import CtaBand from '../components/CtaBand.astro';
+import Contact from '../components/Contact.astro';
 import { projects, services } from '../data/site';
 const filters = ['All', ...services.map((s) => s.title)];
+const count = (f: string) => (f === 'All' ? projects.length : projects.filter((p) => p.category === f).length);
 ---
 
-<Base title="Projects" description="A selection of residential, commercial and interior projects by Altara Builders.">
+<Base title="Projects" description="Residential, commercial and interior projects by Altara Builders." overlayHeader>
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow">Projects</span>
-      <h1>Our work</h1>
-      <p class="lead">A selection of completed, ongoing and upcoming projects.</p>
+      <span class="eyebrow reveal">Our work</span>
+      <h1 class="reveal" data-delay="1">Projects that <em>stand tall.</em></h1>
+      <p class="lead reveal" data-delay="2">Completed, ongoing and upcoming work across apartments, commercial buildings, homes and interiors.</p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--sand list">
     <div class="container">
       <div class="filters" role="group" aria-label="Filter projects">
         {filters.map((f, i) => (
-          <button type="button" data-filter={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>
+          <button type="button" data-filter={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f} <sup>{count(f)}</sup></button>
         ))}
       </div>
-      <div class="grid grid-3" id="project-grid">
-        {projects.map((p) => <ProjectCard project={p} />)}
+      <div class="grid" id="project-grid">
+        {projects.map((p, i) => <div class="reveal" data-delay={String(i % 3)}><ProjectCard project={p} index={i} /></div>)}
       </div>
     </div>
   </section>
 
-  <CtaBand />
+  <Contact />
 </Base>
 
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
-  const cards = document.querySelectorAll<HTMLElement>('#project-grid [data-category]');
+  const cards = document.querySelectorAll<HTMLElement>('#project-grid > div');
   buttons.forEach((btn) =>
     btn.addEventListener('click', () => {
       const f = btn.dataset.filter;
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      cards.forEach((c) => { c.hidden = f !== 'All' && c.dataset.category !== f; });
+      cards.forEach((c) => {
+        const cat = c.querySelector<HTMLElement>('[data-category]')?.dataset.category;
+        c.hidden = f !== 'All' && cat !== f;
+      });
     }),
   );
 </script>
 
 <style>
-  .filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.5rem; }
-  .filters button {
-    font: inherit;
-    font-size: 0.92rem;
-    font-weight: 500;
-    padding: 0.55rem 1.1rem;
-    border-radius: 99px;
-    border: 1px solid var(--line);
-    background: var(--white);
-    color: var(--ink-2);
-    cursor: pointer;
+  .page-hero {
+    background:
+      radial-gradient(80% 120% at 85% 0%, rgba(247, 142, 72, 0.16), transparent 60%),
+      linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 70%);
+    color: var(--cream);
+    padding: 190px 0 clamp(4rem, 8vw, 6rem);
   }
-  .filters button:hover { border-color: var(--ink-2); }
-  .filters button[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .page-hero .eyebrow { color: var(--orange); }
+  .page-hero .lead { color: #c3ccda; }
+  .page-hero h1 { max-width: 14ch; }
+  .list { padding-top: clamp(3rem, 6vw, 4.5rem); }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 3rem; }
+  .filters button { font: inherit; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.7rem 1.2rem; border-radius: 99px; border: 1px solid #cdbf9f; background: transparent; color: var(--navy-deep); cursor: pointer; transition: all 0.25s; }
+  .filters button:hover { border-color: var(--navy); }
+  .filters button[aria-pressed='true'] { background: var(--navy); color: var(--cream); border-color: var(--navy); }
+  sup { color: var(--orange-deep); font-size: 0.7em; }
+  button[aria-pressed='true'] sup { color: var(--orange); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 24px; }
   [hidden] { display: none !important; }
 </style>

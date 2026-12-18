@@ -11,13 +11,20 @@ The website for **altarabuilders.com**, built with [Astro](https://astro.build) 
 
 | What | File |
 | --- | --- |
-| All text: company details, phone, address, services, projects | `src/data/site.ts` |
-| Pages | `src/pages/` (`index.astro` is the home page) |
-| Header, footer, project cards | `src/components/` |
-| Colours and fonts | `src/styles/global.css` (top of file) |
-| Images, favicon | `public/` |
+| All text: company details, phone, address, services, projects, process | `src/data/site.ts` |
+| Home page (one long page: hero, about, services, featured projects, why us, process, contact) | `src/pages/index.astro` |
+| Projects page | `src/pages/projects.astro` |
+| Header, footer, contact form, project cards | `src/components/` |
+| Brand colours and fonts (taken from the logo) | `src/styles/global.css` (top of file) |
+| Logo files | `public/brand/` |
 
-To add a real project photo, put the file in `public/projects/` and add `image: '/projects/your-photo.jpg'` to that project in `src/data/site.ts`.
+**Photos.** Until real photos are added, the site shows drawings in the brand colours. To add photos:
+
+- Hero, about and "why us" backgrounds: put files in `public/photos/` and fill in `photos` in `src/data/site.ts`.
+- A service photo: add `image: '/photos/your-photo.jpg'` to that service.
+- A project photo: put it in `public/projects/` and add `image: '/projects/your-photo.jpg'` to that project.
+
+Use landscape JPGs around 2000 px wide, under 500 KB each.
 
 ## Run it on your computer (optional)
 

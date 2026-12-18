@@ -6,7 +6,7 @@
 
 export const company = {
   name: 'Altara Builders',
-  tagline: 'Building spaces that stand the test of time',
+  tagline: 'Built on trust, built to last',
   // PLACEHOLDER: real phone, address, city and year founded
   phone: '+91 00000 00000',
   email: 'info@altarabuilders.com',
@@ -14,6 +14,14 @@ export const company = {
   city: 'Your City',
   founded: 2010,
   hours: 'Mon to Sat, 9:30 AM to 6:30 PM',
+};
+
+// Photos: put files in /public/photos/ and write their paths here.
+// Until a photo is set, the site shows a drawing in the brand colours.
+export const photos: { hero?: string; about?: string; why?: string } = {
+  // hero: '/photos/hero.jpg',
+  // about: '/photos/team-on-site.jpg',
+  // why: '/photos/building.jpg',
 };
 
 export const stats = [
@@ -30,6 +38,7 @@ export type Service = {
   short: string;
   description: string;
   points: string[];
+  image?: string; // optional photo, e.g. '/photos/apartments.jpg'
 };
 
 export const services: Service[] = [
@@ -93,6 +102,7 @@ export type Project = {
   location: string;
   year: string;
   status: 'Completed' | 'Ongoing' | 'Upcoming';
+  size?: string; // e.g. '48 apartments' or '12,000 sq. ft.'
   // Optional: put a photo in /public/projects/ and write its path here,
   // e.g. image: '/projects/green-heights.jpg'
   image?: string;
@@ -100,12 +110,12 @@ export type Project = {
 
 // PLACEHOLDER projects: replace with Altara's real work
 export const projects: Project[] = [
-  { title: 'Altara Residency', category: 'Residential Apartments', location: 'City', year: '2024', status: 'Completed' },
-  { title: 'Altara Business Park', category: 'Commercial Complexes', location: 'City', year: '2025', status: 'Ongoing' },
-  { title: 'Lakeview Villa', category: 'Residential Houses', location: 'City', year: '2023', status: 'Completed' },
-  { title: 'Corporate Office Fit-out', category: 'Interior Work', location: 'City', year: '2024', status: 'Completed' },
-  { title: 'Altara Heights', category: 'Residential Apartments', location: 'City', year: '2026', status: 'Upcoming' },
-  { title: 'Market Square Plaza', category: 'Commercial Complexes', location: 'City', year: '2022', status: 'Completed' },
+  { title: 'Altara Residency', size: '48 apartments', category: 'Residential Apartments', location: 'City', year: '2024', status: 'Completed' },
+  { title: 'Altara Business Park', size: '1,20,000 sq. ft.', category: 'Commercial Complexes', location: 'City', year: '2025', status: 'Ongoing' },
+  { title: 'Lakeview Villa', size: '4,500 sq. ft.', category: 'Residential Houses', location: 'City', year: '2023', status: 'Completed' },
+  { title: 'Corporate Office Fit-out', size: '18,000 sq. ft.', category: 'Interior Work', location: 'City', year: '2024', status: 'Completed' },
+  { title: 'Altara Heights', size: '96 apartments', category: 'Residential Apartments', location: 'City', year: '2026', status: 'Upcoming' },
+  { title: 'Market Square Plaza', size: '60 shops', category: 'Commercial Complexes', location: 'City', year: '2022', status: 'Completed' },
 ];
 
 export const values = [
@@ -116,9 +126,17 @@ export const values = [
 ];
 
 export const nav = [
-  { href: '/', label: 'Home' },
-  { href: '/about/', label: 'About' },
-  { href: '/services/', label: 'Services' },
+  { href: '/#about', label: 'About' },
+  { href: '/#services', label: 'Services' },
   { href: '/projects/', label: 'Projects' },
-  { href: '/contact/', label: 'Contact' },
+  { href: '/#process', label: 'Process' },
+  { href: '/#contact', label: 'Contact' },
+];
+
+export const process = [
+  { title: 'Consultation', text: 'We visit the site and understand your needs, timeline and budget.' },
+  { title: 'Design and estimate', text: 'Drawings, approvals and a clear, itemised quote.' },
+  { title: 'Construction', text: 'Skilled crews, quality checks at every stage and regular updates.' },
+  { title: 'Finishing and interiors', text: 'Flooring, fixtures, kitchens, lighting and furniture.' },
+  { title: 'Handover', text: 'Final inspection, documents and the keys to your new space.' },
 ];

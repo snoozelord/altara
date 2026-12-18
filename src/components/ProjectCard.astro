@@ -1,8 +1,8 @@
 ---
 import Illustration from './Illustration.astro';
 import type { Project } from '../data/site';
-interface Props { project: Project }
-const { project } = Astro.props;
+interface Props { project: Project; index?: number }
+const { project, index } = Astro.props;
 ---
 
 <article class="project" data-category={project.category}>
@@ -11,24 +11,32 @@ const { project } = Astro.props;
       ? <img src={project.image} alt={project.title} loading="lazy" />
       : <Illustration kind={project.category} />}
     <span class:list={['status', project.status.toLowerCase()]}>{project.status}</span>
+    {index !== undefined && <span class="idx">{String(index + 1).padStart(2, '0')}</span>}
   </div>
   <div class="body">
-    <span class="cat">{project.category}</span>
+    <span class="cat">{project.category} · {project.location}</span>
     <h3>{project.title}</h3>
-    <p>{project.location} · {project.year}</p>
+    <dl>
+      {project.size && <div><dt>Size</dt><dd>{project.size}</dd></div>}
+      <div><dt>Year</dt><dd>{project.year}</dd></div>
+    </dl>
   </div>
 </article>
 
 <style>
-  .project { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
-  .project:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(22, 25, 29, 0.35); }
-  .media { position: relative; aspect-ratio: 4 / 3; }
+  .project { background: #fff; border-radius: var(--radius); overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+  .media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+  .media > :global(*) { transition: transform 0.9s var(--ease); }
+  .project:hover .media > :global(*) { transform: scale(1.05); }
   .media img { width: 100%; height: 100%; object-fit: cover; }
-  .status { position: absolute; top: 1rem; left: 1rem; font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.65rem; border-radius: 99px; background: var(--ink); color: var(--paper); }
-  .status.ongoing { background: var(--accent); }
-  .status.upcoming { background: var(--white); color: var(--ink); border: 1px solid var(--line); }
-  .body { padding: 1.4rem 1.5rem 1.6rem; }
-  .cat { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-dark); }
-  h3 { margin: 0.4rem 0 0.3rem; }
-  p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .status { position: absolute; top: 1rem; left: 1rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.4rem 0.75rem; border-radius: 99px; background: var(--cream); color: var(--navy-deep); }
+  .status.ongoing { background: var(--orange); color: var(--navy-ink); }
+  .status.upcoming { background: transparent; color: var(--cream); border: 1px solid rgba(255, 249, 236, 0.6); }
+  .idx { position: absolute; right: 1rem; bottom: 0.6rem; font-family: var(--font-head); font-size: 2.6rem; color: rgba(255, 249, 236, 0.85); line-height: 1; }
+  .body { padding: 1.5rem 1.6rem 1.6rem; flex: 1; display: flex; flex-direction: column; }
+  .cat { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange-deep); }
+  h3 { margin: 0.5rem 0 1.2rem; color: var(--navy-deep); }
+  dl { display: flex; gap: 2rem; margin: auto 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+  dt { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  dd { margin: 0; font-weight: 700; color: var(--navy-deep); }
 </style>

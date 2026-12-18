@@ -7,11 +7,14 @@ import { company } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
+  /** Header starts transparent over a dark hero */
+  overlayHeader?: boolean;
 }
 
 const {
   title,
-  description = `${company.name}: construction of residential apartments, commercial complexes, independent houses and complete interior work.`,
+  description = `${company.name}: construction of residential apartments, commercial complexes, independent houses and complete interior work. ${company.tagline}.`,
+  overlayHeader = false,
 } = Astro.props;
 const fullTitle = title ? `${title} | ${company.name}` : `${company.name} | ${company.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -25,18 +28,50 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/brand/logo-mark.svg" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta name="theme-color" content="#16191d" />
+    <meta name="theme-color" content="#0e2140" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
-    <Header />
+    <Header overlay={overlayHeader} />
     <main>
       <slot />
     </main>
     <Footer />
+    <script>
+      // Fade sections in as they scroll into view
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        }),
+        { threshold: 0.15, rootMargin: '0px 0px -40px 0px' },
+      );
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      // Count numbers up when they appear
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const co = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        co.unobserve(e.target);
+        const el = e.target as HTMLElement;
+        const m = (el.dataset.count ?? '').match(/^(\D*)([\d.]+)(.*)$/);
+        if (!m || reduce) return;
+        const [, pre, num, post] = m;
+        const end = parseFloat(num);
+        const t0 = performance.now();
+        const tick = (t: number) => {
+          const k = Math.min(1, (t - t0) / 1600);
+          const v = end * (1 - Math.pow(1 - k, 3));
+          el.textContent = pre + (Number.isInteger(end) ? Math.round(v) : v.toFixed(1)) + post;
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }), { threshold: 0.6 });
+      document.querySelectorAll('[data-count]').forEach((el) => co.observe(el));
+    </script>
   </body>
 </html>

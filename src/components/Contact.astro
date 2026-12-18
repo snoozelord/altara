@@ -1,0 +1,108 @@
+---
+import { company, services } from '../data/site';
+// Free key from https://web3forms.com, set in Vercel as PUBLIC_WEB3FORMS_KEY.
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const tel = company.phone.replace(/\s/g, '');
+---
+
+<section id="contact" class="contact">
+  <div class="container grid">
+    <div class="info reveal">
+      <span class="eyebrow">Contact</span>
+      <h2>Planning to build?<br /><em>Let's talk.</em></h2>
+      <p class="lead">Tell us about your plot, building or space. We'll call you back within one working day with ideas, a timeline and an honest estimate.</p>
+      <dl>
+        <div><dt>Call</dt><dd><a href={`tel:${tel}`}>{company.phone}</a></dd></div>
+        <div><dt>Email</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd></div>
+        <div><dt>Office</dt><dd>{company.address}</dd></div>
+        <div><dt>Hours</dt><dd>{company.hours}</dd></div>
+      </dl>
+      <a class="btn wa" href={`https://wa.me/${tel.replace('+', '')}`} target="_blank" rel="noopener">Chat on WhatsApp <span class="arrow">→</span></a>
+    </div>
+
+    <form class="form reveal" data-delay="1" action="https://api.web3forms.com/submit" method="POST" id="contact-form">
+      <input type="hidden" name="access_key" value={accessKey} />
+      <input type="hidden" name="subject" value={`New enquiry from ${company.name} website`} />
+      <input type="hidden" name="from_name" value={`${company.name} website`} />
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <h3>Request a free quote</h3>
+      <div class="row">
+        <label><span>Your name</span><input name="name" required autocomplete="name" /></label>
+        <label><span>Phone</span><input name="phone" type="tel" required autocomplete="tel" /></label>
+      </div>
+      <label><span>Email</span><input name="email" type="email" required autocomplete="email" /></label>
+      <label><span>I'm interested in</span>
+        <select name="service">
+          {services.map((s) => <option>{s.title}</option>)}
+          <option>Something else</option>
+        </select>
+      </label>
+      <label><span>About your project</span><textarea name="message" rows="4" required></textarea></label>
+      <button type="submit" class="btn btn--primary">Send enquiry <span class="arrow">→</span></button>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = form?.querySelector<HTMLElement>('.status');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!status) return;
+    const key = (form.elements.namedItem('access_key') as HTMLInputElement).value;
+    if (!key) {
+      status.textContent = 'The form is not connected yet. Please call or email us instead.';
+      status.dataset.state = 'error';
+      return;
+    }
+    const btn = form.querySelector('button');
+    btn?.setAttribute('disabled', '');
+    status.textContent = 'Sending...';
+    status.dataset.state = '';
+    try {
+      const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message);
+      form.reset();
+      status.textContent = 'Thank you! We have received your enquiry and will call you soon.';
+      status.dataset.state = 'ok';
+    } catch {
+      status.textContent = 'Sorry, something went wrong. Please call or email us instead.';
+      status.dataset.state = 'error';
+    } finally {
+      btn?.removeAttribute('disabled');
+    }
+  });
+</script>
+
+<style>
+  .contact { background: var(--navy); color: var(--cream); padding: clamp(5rem, 11vw, 8rem) 0; scroll-margin-top: 0; position: relative; overflow: hidden; }
+  .contact::before { content: ''; position: absolute; right: -10%; top: -30%; width: 60%; aspect-ratio: 1; background: radial-gradient(circle, rgba(247, 142, 72, 0.18), transparent 65%); }
+  .grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+  .eyebrow { color: var(--orange); }
+  .lead { color: #c3ccda; }
+  dl { margin: 2.5rem 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 2rem; }
+  dt { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange); margin-bottom: 0.3rem; }
+  dd { margin: 0; color: #e6ebf2; }
+  dd a { text-decoration: none; font-weight: 700; }
+  dd a:hover { color: var(--orange); }
+  .wa { background: #25a35a; color: #fff; }
+  .wa:hover { background: #1e8a4b; }
+
+  .form { background: var(--cream); color: var(--ink); border-radius: var(--radius); padding: clamp(1.75rem, 4vw, 3rem); display: grid; gap: 1.2rem; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.5); }
+  .form h3 { color: var(--navy-deep); font-size: 1.8rem; margin-bottom: 0.3rem; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  label { display: grid; gap: 0.35rem; }
+  label span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  input, select, textarea { font: inherit; padding: 0.8rem 0; border: 0; border-bottom: 1px solid #cfc3ab; background: transparent; color: var(--ink); border-radius: 0; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--orange-deep); box-shadow: 0 1px 0 var(--orange-deep); }
+  textarea { resize: vertical; }
+  .form .btn { justify-self: start; margin-top: 0.6rem; }
+  .hp { display: none; }
+  .status { margin: 0; font-size: 0.95rem; }
+  .status[data-state='ok'] { color: #1f7a3f; }
+  .status[data-state='error'] { color: #b3261e; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .row, dl { grid-template-columns: 1fr; } }
+</style>

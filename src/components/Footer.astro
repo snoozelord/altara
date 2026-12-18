@@ -1,45 +1,50 @@
 ---
-import Logo from './Logo.astro';
 import { company, nav, services } from '../data/site';
 const year = new Date().getFullYear();
+const tel = company.phone.replace(/\s/g, '');
 ---
 
 <footer class="site-footer">
+  <div class="container top">
+    <img src="/brand/logo-full-light.svg" alt={`${company.name}: ${company.tagline}`} width="340" height="102" class="logo" />
+    <a href="/#contact" class="btn btn--primary">Start your project <span class="arrow">→</span></a>
+  </div>
   <div class="container cols">
     <div>
-      <Logo light />
-      <p class="about">{company.tagline}. Residential, commercial and interior construction, delivered with care.</p>
-    </div>
-    <div>
-      <h4>Pages</h4>
+      <h4>Explore</h4>
       <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
     </div>
     <div>
       <h4>Services</h4>
-      <ul>{services.map((s) => <li><a href={`/services/#${s.slug}`}>{s.title}</a></li>)}</ul>
+      <ul>{services.map((s) => <li><a href={`/#${s.slug}`}>{s.title}</a></li>)}</ul>
     </div>
     <div>
       <h4>Contact</h4>
       <ul>
-        <li><a href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phone}</a></li>
+        <li><a href={`tel:${tel}`}>{company.phone}</a></li>
         <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
         <li>{company.address}</li>
+        <li>{company.hours}</li>
       </ul>
     </div>
   </div>
-  <div class="container legal">© {year} {company.name}. All rights reserved.</div>
+  <div class="container legal">
+    <span>© {year} {company.name}. All rights reserved.</span>
+    <span>{company.tagline}</span>
+  </div>
 </footer>
 
 <style>
-  .site-footer { background: #0f1215; color: #aab0b8; padding: 4.5rem 0 2rem; font-size: 0.95rem; }
-  .cols { display: grid; grid-template-columns: 1.6fr 1fr 1.2fr 1.4fr; gap: 2.5rem; }
-  .about { margin-top: 1.25rem; max-width: 34ch; }
-  h4 { color: var(--paper); font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1.1rem; }
+  .site-footer { background: var(--navy-ink); color: #9fadc2; padding: 5rem 0 2rem; font-size: 0.95rem; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; padding-bottom: 3.5rem; border-bottom: 1px solid rgba(255, 249, 236, 0.1); }
+  .logo { width: 300px; height: auto; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; padding: 3.5rem 0; }
+  h4 { color: var(--cream); font-family: var(--font-body); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1.2rem; }
   ul { list-style: none; padding: 0; margin: 0; }
-  li { margin-bottom: 0.55rem; }
-  a { text-decoration: none; }
-  a:hover { color: var(--paper); }
-  .legal { border-top: 1px solid #262b31; margin-top: 3.5rem; padding-top: 1.5rem; font-size: 0.85rem; }
-  @media (max-width: 860px) { .cols { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 520px) { .cols { grid-template-columns: 1fr; } }
+  li { margin-bottom: 0.6rem; }
+  a { text-decoration: none; transition: color 0.2s; }
+  a:not(.btn):hover { color: var(--orange); }
+  .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-top: 1px solid rgba(255, 249, 236, 0.1); padding-top: 1.75rem; font-size: 0.82rem; letter-spacing: 0.04em; }
+  .legal span:last-child { text-transform: uppercase; letter-spacing: 0.18em; }
+  @media (max-width: 700px) { .cols { grid-template-columns: 1fr; } }
 </style>

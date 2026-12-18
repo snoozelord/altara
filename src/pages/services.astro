@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Illustration from '../components/Illustration.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services } from '../data/site';
+---
+
+<Base title="Services" description="Residential apartments, commercial complexes, independent houses and complete interior work.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Services</span>
+      <h1>Everything from the ground up</h1>
+      <p class="lead">We take on full construction and interior projects, and we stay with you until the last detail is finished.</p>
+    </div>
+  </section>
+
+  {services.map((s, i) => (
+    <section id={s.slug} class:list={['section', { 'section--white': i % 2 === 1 }]}>
+      <div class:list={['container', 'svc', { flip: i % 2 === 1 }]}>
+        <div class="art"><Illustration kind={s.title} /></div>
+        <div>
+          <span class="eyebrow">0{i + 1} · Service</span>
+          <h2>{s.title}</h2>
+          <p class="lead">{s.description}</p>
+          <ul class="check-list">{s.points.map((p) => <li>{p}</li>)}</ul>
+          <a href="/contact/" class="btn btn--primary">Discuss your project</a>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <CtaBand />
+</Base>
+
+<style>
+  section[id] { scroll-margin-top: 74px; }
+  .svc { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .svc.flip .art { order: 2; }
+  .art { aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; }
+  .check-list { margin: 1.5rem 0 2rem; }
+  @media (max-width: 860px) {
+    .svc { grid-template-columns: 1fr; }
+    .svc.flip .art { order: 0; }
+  }
+</style>

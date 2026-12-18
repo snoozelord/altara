@@ -1,0 +1,45 @@
+---
+import Logo from './Logo.astro';
+import { company, nav, services } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container cols">
+    <div>
+      <Logo light />
+      <p class="about">{company.tagline}. Residential, commercial and interior construction, delivered with care.</p>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>{services.map((s) => <li><a href={`/services/#${s.slug}`}>{s.title}</a></li>)}</ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phone}</a></li>
+        <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+        <li>{company.address}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container legal">© {year} {company.name}. All rights reserved.</div>
+</footer>
+
+<style>
+  .site-footer { background: #0f1215; color: #aab0b8; padding: 4.5rem 0 2rem; font-size: 0.95rem; }
+  .cols { display: grid; grid-template-columns: 1.6fr 1fr 1.2fr 1.4fr; gap: 2.5rem; }
+  .about { margin-top: 1.25rem; max-width: 34ch; }
+  h4 { color: var(--paper); font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1.1rem; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { margin-bottom: 0.55rem; }
+  a { text-decoration: none; }
+  a:hover { color: var(--paper); }
+  .legal { border-top: 1px solid #262b31; margin-top: 3.5rem; padding-top: 1.5rem; font-size: 0.85rem; }
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .cols { grid-template-columns: 1fr; } }
+</style>

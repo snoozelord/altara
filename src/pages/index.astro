@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import Illustration from '../components/Illustration.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { company, stats, services, projects, values } from '../data/site';
+---
+
+<Base>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Construction · Interiors · Since {company.founded}</span>
+        <h1>We build homes, workplaces and the spaces in between.</h1>
+        <p class="lead">{company.name} plans and constructs residential apartments, commercial complexes and independent houses, and finishes them with complete interior work.</p>
+        <div class="hero-actions">
+          <a href="/contact/" class="btn btn--primary">Get a free quote</a>
+          <a href="/projects/" class="btn btn--ghost">See our projects</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <Illustration kind="Residential Apartments" dark />
+      </div>
+    </div>
+    <div class="container stats">
+      {stats.map((s) => (
+        <div class="stat"><strong>{s.value}</strong><span>{s.label}</span></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What we do</span>
+        <h2>Four services, one dependable team</h2>
+        <p class="lead">From the foundation to the final coat of paint and the furniture inside, we handle the full job.</p>
+      </div>
+      <div class="grid grid-4">
+        {services.map((s, i) => (
+          <a href={`/services/#${s.slug}`} class="service">
+            <span class="num">0{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.short}</p>
+            <span class="more">Learn more →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container">
+      <div class="head-row">
+        <div class="section-head">
+          <span class="eyebrow">Our work</span>
+          <h2>Recent projects</h2>
+        </div>
+        <a href="/projects/" class="btn btn--ghost">All projects</a>
+      </div>
+      <div class="grid grid-3">
+        {projects.slice(0, 3).map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why Altara</span>
+        <h2>Built on trust, delivered on time</h2>
+      </div>
+      <div class="grid grid-4">
+        {values.map((v) => (
+          <div class="value"><h3>{v.title}</h3><p>{v.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero { background: var(--ink); color: var(--paper); padding-top: clamp(3.5rem, 8vw, 6rem); }
+  .hero .eyebrow { color: #e9a24c; }
+  .hero .lead { color: #b9bec6; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+  .hero-art { aspect-ratio: 4 / 3.4; border-radius: var(--radius); overflow: hidden; border: 1px solid #2c3239; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid #2c3239; }
+  .stat { padding: 2rem 1rem 2.5rem 0; }
+  .stat strong { display: block; font-family: var(--font-head); font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; color: var(--white); line-height: 1; }
+  .stat span { color: #9aa1aa; font-size: 0.95rem; }
+
+  .service { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem 1.75rem; text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
+  .service:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .num { font-family: var(--font-head); font-weight: 700; color: var(--accent); margin-bottom: 2.5rem; }
+  .service p { color: var(--muted); flex: 1; }
+  .more { font-weight: 600; font-size: 0.92rem; color: var(--accent-dark); }
+
+  .head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+  .head-row .section-head { margin-bottom: 0; }
+
+  .value { border-top: 3px solid var(--accent); padding-top: 1.5rem; }
+  .value p { color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

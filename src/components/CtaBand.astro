@@ -1,0 +1,14 @@
+---
+import { company } from '../data/site';
+---
+<section class="section section--dark cta-band">
+  <div class="container">
+    <span class="eyebrow">Start your project</span>
+    <h2>Planning to build? Let's talk.</h2>
+    <p class="lead">Tell us about your plot, building or space. We'll get back with ideas, a timeline and an honest estimate.</p>
+    <div class="actions">
+      <a href="/contact/" class="btn btn--primary">Get a free quote</a>
+      <a href={`tel:${company.phone.replace(/\s/g, '')}`} class="btn btn--ghost">Call {company.phone}</a>
+    </div>
+  </div>
+</section>

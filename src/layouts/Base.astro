@@ -13,7 +13,7 @@ interface Props {
 
 const {
   title,
-  description = `${company.name}: construction of residential apartments, commercial complexes, independent houses and complete interior work. ${company.tagline}.`,
+  description = `${company.legalName}: residential apartment construction and development in ${company.region}. ${company.tagline}.`,
   overlayHeader = false,
 } = Astro.props;
 const fullTitle = title ? `${title} | ${company.name}` : `${company.name} | ${company.tagline}`;

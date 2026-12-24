@@ -5,7 +5,7 @@ interface Props { project: Project; index?: number }
 const { project, index } = Astro.props;
 ---
 
-<article class="project" data-category={project.category}>
+<article class="project" data-category={project.category} data-status={project.status}>
   <div class="media">
     {project.image
       ? <img src={project.image} alt={project.title} loading="lazy" />

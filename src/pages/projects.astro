@@ -2,17 +2,18 @@
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Contact from '../components/Contact.astro';
-import { projects, services } from '../data/site';
-const filters = ['All', ...services.map((s) => s.title)];
-const count = (f: string) => (f === 'All' ? projects.length : projects.filter((p) => p.category === f).length);
+import { projects } from '../data/site';
+const statuses = ['Ongoing', 'Upcoming', 'Completed'].filter((s) => projects.some((p) => p.status === s));
+const filters = ['All', ...statuses];
+const count = (f: string) => (f === 'All' ? projects.length : projects.filter((p) => p.status === f).length);
 ---
 
-<Base title="Projects" description="Residential, commercial and interior projects by Altara Builders." overlayHeader>
+<Base title="Projects" description="Residential apartment projects by AltaraBuilders LLP in Mysuru." overlayHeader>
   <section class="page-hero">
     <div class="container">
       <span class="eyebrow reveal">Our work</span>
       <h1 class="reveal" data-delay="1">Projects that <em>stand tall.</em></h1>
-      <p class="lead reveal" data-delay="2">Completed, ongoing and upcoming work across apartments, commercial buildings, homes and interiors.</p>
+      <p class="lead reveal" data-delay="2">Our ongoing and upcoming residential apartment projects in Mysuru.</p>
     </div>
   </section>
 
@@ -40,8 +41,8 @@ const count = (f: string) => (f === 'All' ? projects.length : projects.filter((p
       const f = btn.dataset.filter;
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       cards.forEach((c) => {
-        const cat = c.querySelector<HTMLElement>('[data-category]')?.dataset.category;
-        c.hidden = f !== 'All' && cat !== f;
+        const st = c.querySelector<HTMLElement>('[data-status]')?.dataset.status;
+        c.hidden = f !== 'All' && st !== f;
       });
     }),
   );

@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import Illustration from '../components/Illustration.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Contact from '../components/Contact.astro';
-import { company, photos, stats, services, projects, values, process } from '../data/site';
+import { company, about, photos, stats, services, projects, values, process } from '../data/site';
+const isYear = (v: string) => /^(19|20)\d\d$/.test(v);
 ---
 
 <Base overlayHeader>
@@ -15,25 +16,25 @@ import { company, photos, stats, services, projects, values, process } from '../
         : <Illustration kind="hero" />}
     </div>
     <div class="container hero-inner">
-      <span class="eyebrow reveal">Residential · Commercial · Interiors</span>
+      <span class="eyebrow reveal">Residential apartments · {company.region}</span>
       <h1 class="reveal" data-delay="1">Built on trust,<br />built <em>to last.</em></h1>
-      <p class="lead reveal" data-delay="2">{company.name} plans and constructs apartment buildings, commercial complexes and independent homes, and finishes them with complete interior work.</p>
+      <p class="lead reveal" data-delay="2">A Mysuru-based residential apartment construction and development firm, creating modern, durable and thoughtfully engineered living spaces.</p>
       <div class="hero-actions reveal" data-delay="3">
         <a href="/projects/" class="btn btn--primary">View our projects <span class="arrow">→</span></a>
         <a href="#contact" class="btn btn--outline">Talk to us</a>
       </div>
     </div>
     <div class="container hero-foot">
-      <span>Since {company.founded}</span>
+      <span>Est. {company.founded}</span>
       <a href="#about" class="scroll">Scroll<span></span></a>
-      <span>{company.city}</span>
+      <span>{company.region}</span>
     </div>
   </section>
 
   <!-- ───────── MARQUEE ───────── -->
   <div class="marquee" aria-hidden="true">
     <div class="track">
-      {[0, 1].map(() => services.map((s) => <span>{s.title}<i>✦</i></span>))}
+      {[0, 1].map(() => services.map((s) => <span>{s.short}<i>✦</i></span>))}
     </div>
   </div>
 
@@ -42,22 +43,35 @@ import { company, photos, stats, services, projects, values, process } from '../
     <div class="container about">
       <div class="about-text">
         <span class="eyebrow reveal">About Altara</span>
-        <h2 class="reveal">We build homes, workplaces and the spaces <em>in between.</em></h2>
-        <!-- PLACEHOLDER: replace with Altara's real story -->
-        <p class="lead reveal">Since {company.founded}, {company.name} has delivered residential and commercial projects with one simple promise: do it right, and do it on time.</p>
-        <p class="reveal">Our engineers, site supervisors and interior designers work as one team. You get a single point of contact from the first drawing to the day you receive the keys.</p>
+        <h2 class="reveal">A new firm, built on <em>a decade of experience.</em></h2>
+        <p class="lead reveal">{about.intro}</p>
+        <p class="reveal">{about.body}</p>
+        <p class="reveal">{about.overview}</p>
       </div>
       <div class="about-media reveal" data-delay="1">
-        {photos.about ? <img src={photos.about} alt="Altara Builders on site" /> : <Illustration kind="Commercial Complexes" />}
+        {photos.about ? <img src={photos.about} alt="Altara Builders on site" /> : <Illustration kind="apartment" />}
       </div>
     </div>
     <div class="container stats">
       {stats.map((s, i) => (
         <div class="stat reveal" data-delay={String(i)}>
-          <strong data-count={s.value}>{s.value}</strong>
+          <strong data-count={isYear(s.value) ? undefined : s.value}>{s.value}</strong>
           <span>{s.label}</span>
         </div>
       ))}
+    </div>
+  </section>
+
+  <section class="vm">
+    <div class="container vm-grid">
+      <div class="vm-card reveal">
+        <span class="num-label">Vision</span>
+        <p>{about.vision}</p>
+      </div>
+      <div class="vm-card reveal" data-delay="1">
+        <span class="num-label">Mission</span>
+        <p>{about.mission}</p>
+      </div>
     </div>
   </section>
 
@@ -67,9 +81,9 @@ import { company, photos, stats, services, projects, values, process } from '../
       <div class="head">
         <div>
           <span class="eyebrow reveal">What we do</span>
-          <h2 class="reveal">Four services.<br />One <em>dependable</em> team.</h2>
+          <h2 class="reveal">End-to-end.<br />From plan to <em>handover.</em></h2>
         </div>
-        <p class="lead reveal">From the foundation to the final coat of paint and the furniture inside, we handle the full job.</p>
+        <p class="lead reveal">Everything a residential apartment project needs, handled by one team, from the first feasibility study to long after you move in.</p>
       </div>
       <div class="svc-list">
         {services.map((s, i) => (
@@ -81,7 +95,7 @@ import { company, photos, stats, services, projects, values, process } from '../
               <ul>{s.points.map((p) => <li>{p}</li>)}</ul>
             </div>
             <div class="svc-media">
-              {s.image ? <img src={s.image} alt={s.title} loading="lazy" /> : <Illustration kind={s.title} variant="sand" />}
+              {s.image ? <img src={s.image} alt={s.title} loading="lazy" /> : <Illustration kind={s.drawing} variant="sand" />}
             </div>
           </article>
         ))}
@@ -117,7 +131,7 @@ import { company, photos, stats, services, projects, values, process } from '../
     {photos.why && <img src={photos.why} alt="" class="why-photo" />}
     <div class="container">
       <span class="eyebrow reveal">Why Altara</span>
-      <p class="statement reveal">Every wall we raise carries <em>our name.</em> So we build it the way we'd build <em>our own home.</em></p>
+      <p class="statement reveal">Every project built on integrity, quality craftsmanship and <em>timely delivery.</em></p>
       <div class="values">
         {values.map((v, i) => (
           <div class="value reveal" data-delay={String(i)}>
@@ -207,6 +221,14 @@ import { company, photos, stats, services, projects, values, process } from '../
   .stat strong { display: block; font-family: var(--font-head); font-weight: 400; font-size: clamp(2.6rem, 5vw, 4.2rem); color: var(--navy); line-height: 1; margin-bottom: 0.5rem; }
   .stat span { color: var(--muted); font-size: 0.92rem; }
 
+  #about { padding-bottom: 3rem; }
+  /* Vision & mission */
+  .vm { padding-bottom: clamp(5rem, 11vw, 9rem); }
+  .vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .vm-card { background: var(--sand); border-left: 3px solid var(--orange); padding: clamp(1.8rem, 4vw, 3rem); border-radius: var(--radius); }
+  .vm-card .num-label { text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.85rem; color: var(--orange-deep); }
+  .vm-card p { font-family: var(--font-head); font-size: clamp(1.3rem, 2.2vw, 1.75rem); line-height: 1.35; color: var(--navy-deep); margin: 1rem 0 0; }
+
   /* Services */
   .svc-list { border-top: 1px solid rgba(255, 249, 236, 0.15); }
   .svc { display: grid; grid-template-columns: 80px 1fr 340px; gap: 2.5rem; padding: 2.8rem 0; border-bottom: 1px solid rgba(255, 249, 236, 0.15); align-items: start; scroll-margin-top: 100px; }
@@ -236,7 +258,7 @@ import { company, photos, stats, services, projects, values, process } from '../
   .why .container { position: relative; }
   .statement { font-family: var(--font-head); font-size: clamp(2rem, 4.6vw, 4rem); line-height: 1.15; max-width: 22ch; margin-bottom: clamp(3.5rem, 7vw, 5.5rem); }
   .statement em { font-style: normal; color: var(--orange); }
-  .values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; }
+  .values { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2rem; }
   .value { border-top: 1px solid rgba(255, 249, 236, 0.2); padding-top: 1.5rem; }
   .value h3 { margin-top: 1rem; }
   .value p { color: #b8c2d3; font-size: 0.96rem; }
@@ -254,6 +276,7 @@ import { company, photos, stats, services, projects, values, process } from '../
     .svc { grid-template-columns: 60px 1fr; }
     .svc-media { grid-column: 2; max-width: 420px; }
     .values { grid-template-columns: 1fr 1fr; }
+    .vm-grid { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr 1fr; }
     .steps::before { display: none; }
   }

@@ -6,14 +6,29 @@
 
 export const company = {
   name: 'Altara Builders',
+  legalName: 'AltaraBuilders LLP',
   tagline: 'Built on trust, built to last',
-  // PLACEHOLDER: real phone, address, city and year founded
-  phone: '+91 00000 00000',
+  city: 'Mysuru',
+  region: 'Mysuru, Karnataka',
+  founded: 2026,
   email: 'info@altarabuilders.com',
-  address: 'Office address, City, State, PIN',
-  city: 'Your City',
-  founded: 2010,
+  // PLACEHOLDER: real phone, address and office hours
+  phone: '+91 00000 00000',
+  address: 'Office address, Mysuru, Karnataka, PIN',
   hours: 'Mon to Sat, 9:30 AM to 6:30 PM',
+};
+
+export const about = {
+  intro:
+    'Founded in 2026, AltaraBuilders LLP is a Mysuru-based residential apartment construction and development firm dedicated to creating modern, durable and thoughtfully engineered living spaces.',
+  body:
+    'Structured as a Limited Liability Partnership, the firm is newly established, while our partners bring more than 10 years of hands-on experience in construction. They combine deep industry knowledge with strong technical, financial and administrative capabilities to deliver end-to-end residential apartment solutions grounded in transparency and long-term value.',
+  overview:
+    "From pre-construction planning and architectural design to full turnkey handover, we combine structural precision with disciplined project management. Guided by our partners' decade-plus construction expertise, every project is built on integrity, quality craftsmanship and timely delivery, earning the lasting confidence of homeowners, landowners and investors.",
+  vision:
+    'To be the most trusted standard for residential excellence, shaping communities that combine timeless architecture with sustainable, modern living.',
+  mission:
+    'To deliver thoughtfully designed, structurally superior homes with complete transparency, honouring every timeline, budget and promise we make to our homeowners.',
 };
 
 // Photos: put files in /public/photos/ and write their paths here.
@@ -24,75 +39,80 @@ export const photos: { hero?: string; about?: string; why?: string } = {
   // why: '/photos/building.jpg',
 };
 
+// Numbers shown under About. Only use facts the client has confirmed.
 export const stats = [
-  // PLACEHOLDER numbers
-  { value: '15+', label: 'Years of experience' },
-  { value: '120+', label: 'Projects delivered' },
-  { value: '2M+', label: 'Sq. ft. constructed' },
-  { value: '98%', label: 'On-time handovers' },
+  { value: '10+', label: 'Years of partner experience in construction' },
+  { value: '6', label: 'Core capabilities, under one roof' },
+  { value: '100%', label: 'Turnkey, from planning to handover' },
+  { value: `${company.founded}`, label: `Founded in ${company.region}` },
 ];
 
 export type Service = {
   slug: string;
   title: string;
-  short: string;
+  short: string; // used in the scrolling strip
   description: string;
   points: string[];
+  // which drawing to show until a photo is added
+  drawing: 'apartment' | 'commercial' | 'house' | 'interior' | 'hero';
   image?: string; // optional photo, e.g. '/photos/apartments.jpg'
 };
 
+// The client's core capabilities
 export const services: Service[] = [
   {
-    slug: 'residential-apartments',
-    title: 'Residential Apartments',
-    short: 'Multi-storey apartment projects planned for comfort, safety and long-term value.',
+    slug: 'apartment-construction',
+    title: 'Residential Apartment Construction',
+    short: 'Apartment Construction',
     description:
-      'From land planning and approvals to structure, finishing and handover, we deliver apartment projects that families are proud to call home. Every building is designed for natural light, ventilation and efficient use of space.',
-    points: [
-      'Site planning and statutory approvals',
-      'RCC structures built to code',
-      'Amenities: parking, lifts, power backup, landscaping',
-      'Transparent timelines and quality checks',
-    ],
+      'Our core work. We build modern, durable apartment buildings either as complete turnkey projects or through contract execution on your land.',
+    points: ['Turnkey projects', 'Contract execution', 'Durable materials', 'Modern finishes'],
+    drawing: 'apartment',
   },
   {
-    slug: 'commercial-complexes',
-    title: 'Commercial Complexes',
-    short: 'Office buildings, retail and mixed-use spaces built for business.',
+    slug: 'architectural-design',
+    title: 'Architectural & Structural Design',
+    short: 'Architectural Design',
     description:
-      'We build commercial spaces that work hard for their owners and tenants: efficient floor plates, strong frontage, reliable services and finishes that hold up to daily use.',
-    points: [
-      'Office, retail and mixed-use buildings',
-      'Large-span structures and facades',
-      'MEP coordination: electrical, plumbing, HVAC, fire safety',
-      'Delivery on fixed schedules',
-    ],
+      'Thoughtful layouts with plenty of light and ventilation, backed by sound structural engineering so every building is safe and built to last.',
+    points: ['Architectural planning', 'Structural engineering', 'Approval drawings'],
+    drawing: 'hero',
   },
   {
-    slug: 'residential-houses',
-    title: 'Residential Houses',
-    short: 'Independent homes and villas, built around the way you live.',
+    slug: 'pre-construction',
+    title: 'Pre-Construction Planning & Feasibility',
+    short: 'Planning & Feasibility',
     description:
-      'Whether it is a family home on your own plot or a villa, we take care of design coordination, construction and finishing, so you deal with one team from foundation to keys.',
-    points: [
-      'Independent houses, duplexes and villas',
-      'Design support with your architect or ours',
-      'Clear, itemised cost estimates',
-      'Regular site updates for the owner',
-    ],
+      'Before ground is broken, we study the site, costs and approvals so landowners and investors know exactly what a project will take.',
+    points: ['Site and feasibility study', 'Cost planning', 'Approvals', 'Schedules'],
+    drawing: 'commercial',
   },
   {
-    slug: 'interior-work',
-    title: 'Interior Work',
-    short: 'Complete interiors for homes, offices and shops.',
+    slug: 'interior-exterior',
+    title: 'Interior & Exterior Design',
+    short: 'Interior & Exterior Design',
     description:
-      'Our interior team handles everything inside the four walls: layouts, false ceilings, modular kitchens, wardrobes, flooring, lighting and furniture, delivered turnkey.',
-    points: [
-      'Modular kitchens and wardrobes',
-      'False ceilings, lighting and flooring',
-      'Office and retail fit-outs',
-      'Turnkey execution with a single point of contact',
-    ],
+      'Facades, common areas and apartment interiors designed and finished to a consistent, modern standard.',
+    points: ['Facade design', 'Interiors', 'Common areas', 'Landscaping'],
+    drawing: 'interior',
+  },
+  {
+    slug: 'land-development',
+    title: 'Land Development & Project Management',
+    short: 'Land Development',
+    description:
+      'We develop land into residential projects and manage every stage with disciplined schedules, budgets and quality checks.',
+    points: ['Land development', 'Joint development', 'Project management', 'Quality control'],
+    drawing: 'house',
+  },
+  {
+    slug: 'maintenance',
+    title: 'Post-Handover Maintenance',
+    short: 'Post-Handover Maintenance',
+    description:
+      'Our relationship continues after the keys are handed over, with support to keep your building in good shape for years.',
+    points: ['Maintenance support', 'Repairs', 'Long-term care'],
+    drawing: 'apartment',
   },
 ];
 
@@ -108,21 +128,20 @@ export type Project = {
   image?: string;
 };
 
-// PLACEHOLDER projects: replace with Altara's real work
+// PLACEHOLDER projects: replace with Altara's real projects
 export const projects: Project[] = [
-  { title: 'Altara Residency', size: '48 apartments', category: 'Residential Apartments', location: 'City', year: '2024', status: 'Completed' },
-  { title: 'Altara Business Park', size: '1,20,000 sq. ft.', category: 'Commercial Complexes', location: 'City', year: '2025', status: 'Ongoing' },
-  { title: 'Lakeview Villa', size: '4,500 sq. ft.', category: 'Residential Houses', location: 'City', year: '2023', status: 'Completed' },
-  { title: 'Corporate Office Fit-out', size: '18,000 sq. ft.', category: 'Interior Work', location: 'City', year: '2024', status: 'Completed' },
-  { title: 'Altara Heights', size: '96 apartments', category: 'Residential Apartments', location: 'City', year: '2026', status: 'Upcoming' },
-  { title: 'Market Square Plaza', size: '60 shops', category: 'Commercial Complexes', location: 'City', year: '2022', status: 'Completed' },
+  { title: 'Project name', size: '00 apartments', category: 'Residential Apartments', location: 'Mysuru', year: '2027', status: 'Ongoing' },
+  { title: 'Project name', size: '00 apartments', category: 'Residential Apartments', location: 'Mysuru', year: '2027', status: 'Upcoming' },
+  { title: 'Project name', size: '00 apartments', category: 'Residential Apartments', location: 'Mysuru', year: '2028', status: 'Upcoming' },
 ];
 
+// "Why choose AltaraBuilders LLP", in the client's words
 export const values = [
-  { title: 'Quality first', text: 'Tested materials, skilled workmanship and checks at every stage of construction.' },
-  { title: 'Honest pricing', text: 'Clear estimates up front, with no hidden costs added later.' },
-  { title: 'On-time delivery', text: 'Realistic schedules that we plan carefully and stick to.' },
-  { title: 'One team', text: 'Construction and interiors under one roof, so you have one point of contact.' },
+  { title: 'Proven leadership', text: 'Backed by partners with over 10 years of experience in the construction industry.' },
+  { title: 'Quality craftsmanship', text: 'Focus on durable materials, structural integrity and modern residential finishes.' },
+  { title: 'Transparent execution', text: 'Clear planning, honest communication and accountability at every construction milestone.' },
+  { title: 'On-time delivery', text: 'Disciplined project management aimed at meeting committed schedules without compromising quality.' },
+  { title: 'End-to-end solutions', text: 'Seamless support from initial design and approvals through final handover and maintenance.' },
 ];
 
 export const nav = [
@@ -134,9 +153,9 @@ export const nav = [
 ];
 
 export const process = [
-  { title: 'Consultation', text: 'We visit the site and understand your needs, timeline and budget.' },
-  { title: 'Design and estimate', text: 'Drawings, approvals and a clear, itemised quote.' },
-  { title: 'Construction', text: 'Skilled crews, quality checks at every stage and regular updates.' },
-  { title: 'Finishing and interiors', text: 'Flooring, fixtures, kitchens, lighting and furniture.' },
-  { title: 'Handover', text: 'Final inspection, documents and the keys to your new space.' },
+  { title: 'Planning and feasibility', text: 'We study the site, costs and approvals, so you know what the project will take.' },
+  { title: 'Design and approvals', text: 'Architectural and structural design, with all statutory approvals in place.' },
+  { title: 'Construction', text: 'Disciplined project management and quality checks at every milestone.' },
+  { title: 'Interiors and exteriors', text: 'Facades, common areas and modern residential finishes.' },
+  { title: 'Handover and maintenance', text: 'Turnkey handover, followed by support after you move in.' },
 ];
